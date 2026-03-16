@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Club Dashboard</title>
+
+<link rel="stylesheet" href="club.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<h2>🥋 Club Dashboard</h2>
+
+<button onclick="logout()" class="logout-btn">Logout</button>
+
+</header>
+
+
+<div class="container mt-4">
+
+<div class="row">
+
+<!-- SIDEBAR -->
+
+<div class="col-md-3">
+
+<div class="sidebar">
+
+<h4>Menu</h4>
+
+<ul>
+
+<li onclick="showSection('players')">👥 Club Players</li>
+
+<li onclick="showSection('profile')">🏢 Club Profile</li>
+
+<li onclick="showSection('certificate')">📄 Affiliation Certificate</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="col-md-9">
+
+
+<!-- PLAYERS SECTION -->
+
+<div id="players" class="content-section">
+
+<h3>Club Players</h3>
+
+<div class="card p-3">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+<th>Father</th>
+<th>Belt</th>
+<th>Weight</th>
+<th>Club</th>
+
+</tr>
+
+</thead>
+
+<tbody id="playersTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<!-- CLUB PROFILE -->
+
+<div id="profile" class="content-section" style="display:none;">
+
+<h3>Club Profile</h3>
+
+<div class="card p-4">
+
+<form id="clubForm">
+
+<input class="form-control mb-2" type="text" id="clubName" placeholder="Club Name" required>
+
+<input class="form-control mb-2" type="text" id="address" placeholder="Address">
+
+<input class="form-control mb-2" type="date" id="dob">
+
+<input class="form-control mb-2" type="email" id="email" placeholder="Email">
+
+<input class="form-control mb-2" type="text" id="phone" placeholder="Phone Number">
+
+<label>Upload Club Logo</label>
+<input type="file" class="form-control mb-3" id="clubLogo">
+
+<button class="btn btn-success w-100">Save Profile</button>
+
+</form>
+
+</div>
+
+
+<div class="card p-4 mt-4">
+
+<h4>Club Profile Preview</h4>
+
+<div class="text-center">
+
+<img id="clubPhoto" src="default-club.png" class="club-img">
+
+</div>
+
+<p><b>Club:</b> <span id="clubNameText">-</span></p>
+
+<p><b>Address:</b> <span id="addressText">-</span></p>
+
+<p><b>Email:</b> <span id="emailText">-</span></p>
+
+<p><b>Phone:</b> <span id="phoneText">-</span></p>
+
+</div>
+
+</div>
+
+
+
+<!-- AFFILIATION CERTIFICATE -->
+
+<div id="certificate" class="content-section" style="display:none;">
+
+<h3>Affiliation Certificate</h3>
+
+<div class="card p-4 text-center">
+
+<button class="btn btn-success mb-3" onclick="generateCertificate()">Generate Certificate</button>
+
+<div id="certificateBox" class="certificate" style="display:none">
+
+<h2>Taekwondo Federation</h2>
+
+<p>This is to certify that</p>
+
+<h3 id="certClubName"></h3>
+
+<p>is an officially affiliated club</p>
+
+<p id="certAddress"></p>
+
+<p>Date : <span id="certDate"></span></p>
+
+<br>
+
+<p>Authorized Signature</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="club.js"></script>
+
+</body>
+
+</html>

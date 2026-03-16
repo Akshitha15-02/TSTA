@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TSTA Admin Panel</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<h1>TSTA Admin Dashboard</h1>
+
+<div class="container">
+
+<!-- Sidebar -->
+<div class="sidebar">
+<ul>
+
+<li data-section="dashboard">Dashboard</li>
+<li data-section="players">Players</li>
+<li data-section="news">News</li>
+<li data-section="competitions">Competitions</li>
+<li data-section="downloads">Downloads</li>
+<li data-section="payments">Online Payments</li>
+<li data-section="settings">Settings</li>
+
+</ul>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+<!-- Dashboard -->
+<section id="dashboard" class="tab-section active">
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Total Players</h3>
+<p id="totalPlayers">0</p>
+</div>
+
+<div class="card">
+<h3>Competitions</h3>
+<p id="totalCompetitions">0</p>
+</div>
+
+<div class="card">
+<h3>News Posts</h3>
+<p id="totalNews">0</p>
+</div>
+
+<div class="card">
+<h3>Downloads</h3>
+<p id="totalDownloads">0</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Players -->
+<section id="players" class="tab-section">
+
+<h2>Pending Player Registrations</h2>
+
+<table id="pendingPlayers">
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Rank</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+
+<h2 style="margin-top:40px;">Approved Players</h2>
+
+<table id="approvedPlayers">
+
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Rank</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- News -->
+<section id="news" class="tab-section">
+
+<h2>Add News</h2>
+
+<input type="text" id="newsTitle" placeholder="News Title">
+
+<input type="date" id="newsDate">
+
+<button onclick="addNews()">Post News</button>
+
+<h2 style="margin-top:30px;">Manage News</h2>
+
+<table id="newsTable">
+
+<tr>
+<th>Title</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+
+</table>
+
+</section>
+
+
+<!-- Competitions -->
+<section id="competitions" class="tab-section">
+
+<h2>Add Competition</h2>
+
+<input type="text" id="compName" placeholder="Competition Name">
+
+<input type="date" id="compDate">
+
+<button onclick="addCompetition()">Add</button>
+
+</section>
+
+
+<!-- Downloads -->
+<section id="downloads" class="tab-section">
+
+<h2>Upload Downloads</h2>
+
+<input type="text" id="fileTitle" placeholder="File Title">
+
+<input type="file" id="fileUpload">
+
+<button onclick="uploadFile()">Upload</button>
+
+<ul id="downloadsList"></ul>
+
+</section>
+
+
+<!-- Payments -->
+<section id="payments" class="tab-section">
+
+<h2>Online Payment Settings</h2>
+
+<input type="text" id="upiId" placeholder="UPI ID">
+
+<input type="text" id="accountName" placeholder="Account Holder Name">
+
+<input type="text" id="bankName" placeholder="Bank Name">
+
+<button onclick="savePayment()">Save</button>
+
+</section>
+
+
+<!-- Settings -->
+<section id="settings" class="tab-section">
+
+<h2>Website Settings</h2>
+
+<input type="text" id="siteName" placeholder="Website Name">
+
+<input type="text" id="contactEmail" placeholder="Contact Email">
+
+<input type="text" id="phoneNumber" placeholder="Phone Number">
+
+<button onclick="saveSettings()">Save</button>
+
+</section>
+
+</div>
+
+</div>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Player Dashboard</title>
+
+<link rel="stylesheet" href="player.css">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="header">
+
+<h2>🥋 Player Dashboard</h2>
+
+<button onclick="logout()" class="logout-btn">Logout</button>
+
+</header>
+
+
+<div class="container-fluid mt-4">
+
+<div class="row">
+
+<!-- SIDEBAR -->
+
+<div class="col-md-2">
+
+<div class="sidebar">
+
+<h4>Menu</h4>
+
+<ul>
+
+<li onclick="showSection('profile')">👤 My Profile</li>
+
+<li onclick="showSection('editProfile')">📝 Complete Profile</li>
+
+<li onclick="showSection('competition')">🏆 Register Competition</li>
+
+<li onclick="showSection('documents')">📂 My Documents</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<!-- MAIN AREA -->
+
+<div class="col-md-10">
+
+
+<!-- PROFILE -->
+
+<div id="profile" class="content-section">
+
+<h3>My Profile</h3>
+
+<div class="profile-card">
+
+<div class="profile-left">
+
+<img id="profilePhoto" src="default-profile.png" class="profile-img">
+
+<h4 id="playerNameText">Player Name</h4>
+
+<p>ID : TKD001</p>
+
+<img id="qrCode" width="120">
+
+</div>
+
+
+<div class="profile-right">
+
+<div class="info-row"><span>Father Name</span><b id="fatherNameText">-</b></div>
+
+<div class="info-row"><span>Date of Birth</span><b id="dobText">-</b></div>
+
+<div class="info-row"><span>Belt</span><b id="beltText">-</b></div>
+
+<div class="info-row"><span>Weight</span><b id="weightText">-</b></div>
+
+<div class="info-row"><span>Aadhar</span><b id="aadharText">-</b></div>
+
+<div class="info-row"><span>Passport</span><b id="passportText">-</b></div>
+
+<div class="info-row"><span>Club</span><b id="clubText">-</b></div>
+
+</div>
+
+</div>
+
+
+<!-- PLAYER ID CARD -->
+
+<div class="card p-4 mt-4 text-center">
+
+<h4>Player ID Card</h4>
+
+<button class="btn btn-primary mb-3" onclick="generatePlayerID()">Generate ID Card</button>
+
+<div id="playerIDCard" class="id-card" style="display:none">
+
+<h5>Telangana State Taekwondo Association</h5>
+
+<img id="idPhoto" class="id-img">
+
+<h4 id="idName"></h4>
+
+<p id="idBelt"></p>
+
+<p id="idClub"></p>
+
+<img id="idQR" width="80">
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- PROFILE FORM -->
+
+<div id="editProfile" class="content-section">
+
+<h3>Complete Profile</h3>
+
+<div class="card p-4">
+
+<form id="profileForm">
+
+<input class="form-control mb-2" type="text" id="name" placeholder="Full Name" required>
+
+<input class="form-control mb-2" type="text" id="father" placeholder="Father Name" required>
+
+<input class="form-control mb-2" type="date" id="dob">
+
+<input class="form-control mb-2" type="text" id="belt" placeholder="Belt Rank">
+
+<input class="form-control mb-2" type="number" id="weight" placeholder="Weight">
+
+<input class="form-control mb-2" type="text" id="aadhar" placeholder="Aadhar Number">
+
+<input class="form-control mb-2" type="text" id="passport" placeholder="Passport Number">
+
+<input class="form-control mb-2" type="text" id="club" placeholder="Club Name">
+
+<label>Upload Photo</label>
+
+<input type="file" class="form-control mb-3" id="photo">
+
+<label>Upload Aadhar</label>
+
+<input type="file" class="form-control mb-3" id="aadharDoc">
+
+<label>Upload Passport</label>
+
+<input type="file" class="form-control mb-3" id="passportDoc">
+
+<button class="btn btn-success w-100">Save Profile</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<!-- COMPETITION -->
+
+<div id="competition" class="content-section">
+
+<h3>Competition Registration</h3>
+
+<div class="card p-3">
+
+<div class="comp-row">
+
+<span>State Championship</span>
+
+<button class="btn btn-primary">Register</button>
+
+</div>
+
+<div class="comp-row">
+
+<span>District Championship</span>
+
+<button class="btn btn-primary">Register</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- DOCUMENTS -->
+
+<div id="documents" class="content-section">
+
+<h3>My Documents</h3>
+
+<div class="card p-3">
+
+<p>Aadhar Card</p>
+
+<a id="aadharView" target="_blank">View</a>
+
+<hr>
+
+<p>Passport</p>
+
+<a id="passportView" target="_blank">View</a>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="player.js"></script>
+
+</body>
+</html>
